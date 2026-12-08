@@ -1,23 +1,13 @@
-## Luokat
-
-#QT sovellus testailua
+# Sovelluksen luokkakaavio
 
 ```mermaid
 classDiagram
-
-    QObject <|-- ExampleClass
-
-    class QObject {
-        +QObject(QObject* parent)
-        +connect() QMetaObject::Connection
+    class MyClass {
+        + MyClass(QObject)
+        + raiseMySignal() void
+        + mySignal() void
+        + mySlot() void
     }
 
-    class ExampleClass {
-        +ExampleClass(QObject* parent)
-        +startToWait() void
-        +readyToSay() void
-        +sayHelloSlot() void
-    }
-
-    note for ExampleClass "readyToSay on signal (signals:)\nsayHelloSlot on slot (public slots:)\nconnect(this, &ExampleClass::readyToSay, this, &ExampleClass::sayHelloSlot)"
+    QObject <|-- MyClass
 ```
